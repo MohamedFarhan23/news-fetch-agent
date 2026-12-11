@@ -15,7 +15,7 @@ def write_file(text:str,file_name:str):
     """
     Given content and file_name, it writes it in a persistent file in the users directory
     """
-    current_path=Path(__file__).resolve().parent
+    current_path=Path(__file__).resolve().parent.parent.parent
     with open(current_path/"news"/file_name,'w',encoding="utf-8") as f:
         f.write(text)
     print('written')
