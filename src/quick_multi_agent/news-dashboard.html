@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tamil Nadu News Dashboard</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --accent-2: #14b8a6;
+      --card-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.14), transparent 32rem),
+        radial-gradient(circle at bottom right, rgba(20, 184, 166, 0.14), transparent 32rem),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    header {
+      padding: 2.5rem 1.5rem 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 0.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+      margin: 0;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+      max-width: 42rem;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap::before {
+      content: "🔍";
+      position: absolute;
+      left: 0.9rem;
+      font-size: 0.95rem;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    input[type="search"] {
+      width: min(320px, 80vw);
+      padding: 0.85rem 1rem 0.85rem 2.5rem;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      font: inherit;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="search"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+    }
+
+    .sort-btn {
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      color: var(--text);
+      padding: 0.85rem 1.1rem;
+      border-radius: 999px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .sort-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(37, 99, 235, 0.4);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 4rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      animation: rise 0.45s ease both;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 6px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      opacity: 0.9;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(37, 99, 235, 0.08);
+      color: #1d4ed8;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      color: var(--accent-2);
+      background: rgba(20, 184, 166, 0.1);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0;
+      color: #475569;
+      font-size: 0.96rem;
+    }
+
+    .actions {
+      margin-top: auto;
+      padding-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    a.read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 0.6rem 1rem;
+      background: rgba(37, 99, 235, 0.08);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    a.read-more:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    a.read-more .arrow {
+      transition: transform 0.2s ease;
+    }
+
+    a.read-more:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: var(--radius);
+      border: 1px dashed rgba(15, 23, 42, 0.15);
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding-top: 1.75rem;
+      }
+
+      main {
+        padding: 1rem 1rem 3rem;
+      }
+
+      .controls {
+        width: 100%;
+      }
+
+      .search-wrap {
+        width: 100%;
+      }
+
+      input[type="search"] {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">Live news summary</p>
+      <h1>Tamil Nadu Today</h1>
+      <p class="subtitle">Stay informed with the latest headlines, briefs, and updates from across the state — all in one place.</p>
+    </div>
+    <div class="controls">
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="Search headlines…" aria-label="Search headlines">
+      </div>
+      <button class="sort-btn" id="sortBtn" type="button">Sort: Newest</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid" id="newsGrid"></div>
+  </main>
+
+  <footer>
+    Data refreshed for the latest available updates. Use search to filter stories quickly.
+  </footer>
+
+  <script>
+    const newsItems = [
+      {
+        date: "2026-12-11",
+        title: "Vandalur Zoo Tiger Flees Despite Tranquiliser",
+        content: "Officials said a tiger escaped from its enclosure at the Vandalur Zoo even after being shot with a tranquiliser and disappeared into a nearby thicket. A fresh intensive search operation is underway, with officials hopeful of capturing it today.",
+        link: "https://www.indiatvnews.com/tamil-nadu/1"
+      },
+      {
+        date: "2026-12-11",
+        title: "Tiger Search Hits Setback as Kumki Elephant Remains Non-Cooperative",
+        content: "The search for the escaped Vandalur tiger entered its sixth day as one of the two kumki elephants, Giri, remained non-cooperative. The Tamil Nadu Forest Department has deployed trained elephants Bomman and Giri from Mudumalai to assist tracking.",
+        link: "https://www.deccanchronicle.com/southern-states/tamil-nadu"
+      },
+      {
+        date: "2026-12-11",
+        title: "Stalin Says Tamil Nadu Has Gained From Delimitation",
+        content: "Chief Minister M K Stalin said the DMK made the BJP bring changes in its first Bill for Tamil Nadu's benefit, arguing that the state has gained from the delimitation process.",
+        link: "https://www.deccanchronicle.com/southern-states/tamil-nadu"
+      },
+      {
+        date: "2026-12-11",
+        title: "CMWSSB to Increase Water Supply by 215 MLD",
+        content: "The Chennai Metropolitan Water Supply and Sewerage Board plans to ramp up water supply by 215 million litres per day from external sources, amid ongoing water management efforts in the city.",
+        link: "https://www.deccanchronicle.com/southern-states/tamil-nadu"
+      },
+      {
+        date: "2026-12-11",
+        title: "Heavy Rain Alert for Tamil Nadu; Cyclone Kaani Approaches",
+        content: "The India Meteorological Department forecast heavy rain in parts of Tamil Nadu, Kerala and Northeast India, while Cyclone Kaani was expected to cross the Maldives on December 11. Chennai and several neighbouring districts were on yellow alert.",
+        link: "https://economictimes.indiatimes.com/topic/tamil-nadu-media-and-entertainment"
+      }
+    ];
+
+    const grid = document.getElementById("newsGrid");
+    const searchInput = document.getElementById("search");
+    const sortBtn = document.getElementById("sortBtn");
+    let searchTerm = "";
+    let newestFirst = true;
+
+    function formatDate(isoDate) {
+      const date = new Date(isoDate + "T00:00:00");
+      return new Intl.DateTimeFormat("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      }).format(date);
+    }
+
+    function createCard(item, index) {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.style.animationDelay = `${index * 60}ms`;
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+
+      const datePill = document.createElement("span");
+      datePill.className = "date-pill";
+      datePill.textContent = formatDate(item.date);
+
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = "Headline";
+
+      meta.append(datePill, tag);
+
+      const heading = document.createElement("h2");
+      heading.textContent = item.title;
+
+      const paragraph = document.createElement("p");
+      paragraph.textContent = item.content;
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const readMore = document.createElement("a");
+      readMore.className = "read-more";
+      readMore.href = item.link;
+      readMore.target = "_blank";
+      readMore.rel = "noopener noreferrer";
+      readMore.innerHTML = `Read more <span class="arrow" aria-hidden="true">→</span>`;
+
+      actions.appendChild(readMore);
+
+      card.append(meta, heading, paragraph, actions);
+      return card;
+    }
+
+    function render() {
+      grid.innerHTML = "";
+
+      const filtered = newsItems
+        .filter((item) => {
+          if (!searchTerm.trim()) return true;
+          const haystack = `${item.title} ${item.content}`.toLowerCase();
+          return haystack.includes(searchTerm.trim().toLowerCase());
+        })
+        .sort((a, b) => {
+          const diff = new Date(a.date) - new Date(b.date);
+          return newestFirst ? -diff : diff;
+        });
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "No stories match your search. Try a different keyword.";
+        grid.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((item, index) => {
+        grid.appendChild(createCard(item, index));
+      });
+    }
+
+    searchInput.addEventListener("input", (event) => {
+      searchTerm = event.target.value;
+      render();
+    });
+
+    sortBtn.addEventListener("click", () => {
+      newestFirst = !newestFirst;
+      sortBtn.textContent = newestFirst ? "Sort: Newest" : "Sort: Oldest";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

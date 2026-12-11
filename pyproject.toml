@@ -1,0 +1,28 @@
+[project]
+name = "quick-multi-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Mohamed Farhan", email = "mohdfarhan232002@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx2>=2.18.1,<3",
+    "kokoro>=0.9.4",
+    "langchain>=1.5.3",
+    "langchain-ollama>=1.2.0",
+    "langchain-openai>=1.8.8",
+    "mcp[cli]>=2.3.0",
+    "numpy>=2.5.5",
+    "openai-whisper>=20250625",
+    "python-dotenv>=1.2.4,<2",
+    "sounddevice>=0.5.6",
+]
+
+[project.scripts]
+quick-multi-agent = "quick_multi_agent:main"
+
+[build-system]
+requires = ["uv_build>=0.12.2,<0.13.0"]
+build-backend = "uv_build"
