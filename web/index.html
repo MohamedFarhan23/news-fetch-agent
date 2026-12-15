@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta name="description" content="Ask a news question and read or listen to a sourced briefing.">
+  <title>Signal | News briefings</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-mode="text" data-voice="idle">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="./" aria-label="Signal home">Signal</a>
+      <div class="mode-switch" role="group" aria-label="Interaction mode">
+        <button type="button" id="text-mode" aria-pressed="true"><span data-icon="keyboard"></span>Text</button>
+        <button type="button" id="voice-mode" aria-pressed="false"><span data-icon="mic"></span>Voice</button>
+      </div>
+      <div class="edition"><span></span><span id="edition-label">Sample edition</span></div>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <section class="ask" aria-labelledby="ask-title">
+      <h1 id="ask-title">Ask about the news</h1>
+      <form id="text-panel" class="composer">
+        <label class="sr-only" for="query">Ask about the news</label>
+        <input id="query" name="query" type="text" maxlength="500" placeholder="What are today’s top stories?" autocomplete="off" required>
+        <button class="submit" type="submit" aria-label="Get briefing"><span class="submit-label">Get briefing</span><span data-icon="arrow"></span></button>
+      </form>
+      <div id="voice-panel" class="voice-panel" hidden>
+        <div id="wave" class="wave" aria-hidden="true"></div>
+        <p id="voice-status" class="voice-status" role="status">Ready to listen</p>
+        <p id="transcript" class="transcript">Tap the microphone and ask a question.</p>
+        <div class="voice-actions">
+          <button id="mic" class="mic" type="button"><span data-icon="mic"></span><span id="mic-label">Start listening</span></button>
+          <button id="use-transcript" class="quiet" type="button" hidden>Edit in text mode</button>
+        </div>
+      </div>
+      <div id="suggestions" class="suggestions" aria-label="Suggested topics">
+        <span class="suggestions-label">Topics</span>
+        <button type="button" data-topic="Technology">Technology</button>
+        <button type="button" data-topic="Climate">Climate</button>
+        <button type="button" data-topic="Business">Business</button>
+      </div>
+    </section>
+
+    <section class="briefing" aria-labelledby="briefing-title">
+      <header class="briefing-header">
+        <h2 id="briefing-title" tabindex="-1">Sample stories</h2>
+        <div class="briefing-controls">
+          <button id="listen" type="button" class="quiet" hidden><span data-icon="sound"></span><span id="listen-label">Listen</span></button>
+          <span class="briefing-meta" id="briefing-meta">3 stories</span>
+        </div>
+      </header>
+      <p id="announcement" class="sr-only" role="status"></p>
+      <div id="results" class="cards" aria-busy="false"></div>
+    </section>
+
+    <footer class="footer">
+      <span>Signal</span>
+      <div><button id="import-button" class="quiet" type="button">Import briefing</button><input id="import-file" type="file" accept=".json,application/json" hidden></div>
+    </footer>
+  </main>
+</body>
+</html>
